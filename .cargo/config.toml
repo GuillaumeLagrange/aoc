@@ -1,5 +1,2 @@
 [alias]
-rr = "run --release"
-br = "build --release"
-t = "test"
-c = "check"
+aoc = "run -q -p aoc-cli --"

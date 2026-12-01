@@ -1,8 +1,11 @@
-target
-inputs
-puzzles
+/target
 
-.devenv*
-devenv.local.nix
+# Puzzle text, examples and inputs must not be shared: https://adventofcode.com/about
+/20*/src/day*/*.txt
+/20*/src/day*/*.md
+
 .direnv
-.pre-commit-config.yaml
+
+# Ignored globally, but part of this repo
+!.envrc
+!.pre-commit-config.yaml

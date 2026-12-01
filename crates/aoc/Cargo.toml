@@ -1,0 +1,15 @@
+[package]
+name = "aoc"
+version = "0.1.0"
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+bench = ["dep:criterion"]
+
+[dependencies]
+criterion = { workspace = true, optional = true }
+
+[lints]
+workspace = true

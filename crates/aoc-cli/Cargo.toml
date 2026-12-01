@@ -1,0 +1,20 @@
+[package]
+name = "aoc-cli"
+version = "0.1.0"
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "aoc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap = { workspace = true, features = ["env"] }
+htmd.workspace = true
+scraper.workspace = true
+ureq.workspace = true
+
+[lints]
+workspace = true

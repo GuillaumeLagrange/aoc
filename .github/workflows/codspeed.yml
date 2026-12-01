@@ -1,4 +1,4 @@
-name: CodSpeed
+name: CI
 
 on:
   push:
@@ -10,8 +10,19 @@ on:
   workflow_dispatch:
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonrepo/setup-rust@v1
+        with:
+          components: clippy, rustfmt
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
   benchmarks:
-    name: Run benchmarks
+    name: Test and benchmark
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,26 +31,32 @@ jobs:
         uses: moonrepo/setup-rust@v1
         with:
           cache-target: release
-          bins: cargo-codspeed, aoc-cli
+          bins: cargo-codspeed
 
-      - name: Download available input files
+      # Inputs are never committed; cache them to avoid hitting adventofcode.com on every run.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            20*/src/day*/*.txt
+            20*/src/day*/*.md
+          key: aoc-data-${{ hashFiles('20*/src/lib.rs') }}
+          restore-keys: aoc-data-
+
+      - name: Download puzzles and inputs
         env:
-          ADVENT_OF_CODE_SESSION: ${{ secrets.AOC_SESSION }}
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
         run: |
-          mkdir -p inputs
-          for i in {1..25}; do
-            # Add a leading zero to single digit days
-            if [ $i -lt 10 ]; then
-              i="0$i"
-            fi
-            aoc download -I -i inputs/day$i.txt --year 2024 -d $i || true
+          for year in 20*/; do
+            cargo aoc fetch --all --year "${year%/}"
           done
 
-      - name: Build the benchmark target(s)
-        run: cargo codspeed build
+      - run: cargo test --workspace --release
+
+      - name: Build the benchmark targets
+        run: cargo codspeed build --workspace
 
       - name: Run the benchmarks
         uses: CodSpeedHQ/action@v3
         with:
-          run: cargo codspeed run
+          run: cargo codspeed run --workspace
           token: ${{ secrets.CODSPEED_TOKEN }}

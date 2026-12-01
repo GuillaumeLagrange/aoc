@@ -1,23 +1,25 @@
 [package]
 name = "aoc24"
 version = "0.1.0"
-authors = ["Guillaume Lagrange <guillaume@glagrange.eu>"]
+authors.workspace = true
 edition = "2021"
+publish.workspace = true
 
 [dependencies]
-itertools = "0.13.0"
-regex = "1.11.1"
-colored = "2.1.0"
-clap = { version = "4.4.10", features = ["derive"] }
-paste = "1.0.15"
-arrayvec = "0.7.6"
-arraydeque = "0.5.1"
+aoc.workspace = true
+arraydeque.workspace = true
+arrayvec.workspace = true
+colored.workspace = true
+itertools.workspace = true
+regex.workspace = true
 
 [dev-dependencies]
-criterion = { version = "2.7.2", package = "codspeed-criterion-compat", default-features = false }
-paste = "1.0.15"
-indoc = "2.0.5"
+aoc = { workspace = true, features = ["bench"] }
+indoc.workspace = true
 
 [[bench]]
-name = "bench_days"
+name = "days"
 harness = false
+
+[lints]
+workspace = true
