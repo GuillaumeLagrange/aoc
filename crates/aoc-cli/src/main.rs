@@ -37,7 +37,13 @@ enum Cmd {
         part: Option<u8>,
     },
     /// Run tests, for one day or the whole year
-    Test(OptTarget),
+    Test {
+        #[command(flatten)]
+        target: OptTarget,
+        /// Test name prefix within the day, e.g. `part1` or `part1_example2`
+        #[arg(requires = "day")]
+        filter: Option<String>,
+    },
     /// Run criterion benches, for one day or the whole year
     Bench(OptTarget),
 }
@@ -163,11 +169,16 @@ fn main() -> Result<()> {
             }
             cargo(&args)
         }
-        Cmd::Test(target) => {
+        Cmd::Test { target, filter } => {
             let year = resolve_year(target.year);
             ensure_year(year)?;
             let mut args = vec!["test".into(), "-p".into(), package(year)];
-            args.extend(target.day.map(|d| format!("day{d:02}::")));
+            if let Some(day) = target.day {
+                args.push(format!(
+                    "day{day:02}::{}",
+                    filter.map_or(String::new(), |f| format!("tests::{f}"))
+                ));
+            }
             cargo(&args)
         }
         Cmd::Bench(target) => {

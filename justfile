@@ -17,9 +17,9 @@ fetch day="":
 run day="" *args:
     cargo aoc run {{day}} {{year_flag}} {{args}}
 
-# Test one day, or the whole year
-test day="":
-    cargo aoc test {{day}} {{year_flag}}
+# Test one day, or the whole year; optional test name prefix, e.g. `just test 2 part1`
+test day="" filter="":
+    cargo aoc test {{day}} {{filter}} {{year_flag}}
 
 # Criterion benches for one day, or the whole year
 bench day="":
