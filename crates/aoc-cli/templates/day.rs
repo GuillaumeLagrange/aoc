@@ -12,11 +12,11 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(&aoc::read!("example1.txt")), 0);
+        assert_eq!(part1(&aoc::read!("example01.txt")), 0);
     }
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(&aoc::read!("example1.txt")), 0);
+        assert_eq!(part2(&aoc::read!("example01.txt")), 0);
     }
 }

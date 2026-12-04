@@ -40,7 +40,8 @@ pub fn new_day(year: u16, day: u8) -> Result<()> {
     } else {
         fs::create_dir_all(&dir)?;
         fs::write(&file, DAY_TEMPLATE)?;
-        println!("created {year}/src/{module}/mod.rs");
+        fs::write(dir.join("example01.txt"), "")?;
+        println!("created {year}/src/{module}/mod.rs and example01.txt");
     }
     register(&year_dir(year).join("src/lib.rs"), day)
 }

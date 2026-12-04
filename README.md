@@ -1,13 +1,13 @@
 # Advent of Code
 
 Rust solutions, one crate per year. Each day is a module next to its git-ignored puzzle,
-examples and input:
+example and input:
 
 ```
 2026/src/day01/
 ├── mod.rs
 ├── puzzle.md
-├── example1.txt
+├── example01.txt
 └── input.txt
 ```
 
@@ -21,7 +21,7 @@ cargo aoc login <session cookie>
 ## Daily flow
 
 ```sh
-just new 5        # create src/day05/, register it in lib.rs, fetch puzzle, examples and input
+just new 5        # create src/day05/ with an empty example01.txt, register it in lib.rs, fetch puzzle and input
 just test 5
 just run 5
 just fetch 5      # after part 1, to get part 2

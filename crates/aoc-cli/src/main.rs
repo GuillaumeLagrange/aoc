@@ -21,7 +21,7 @@ enum Cmd {
     Login { token: String },
     /// Scaffold a day (and its year crate if missing), then fetch its puzzle and input
     New(Target),
-    /// Fetch puzzle, examples and input; re-run after solving part 1 to get part 2
+    /// Fetch puzzle and input; re-run after solving part 1 to get part 2
     Fetch {
         #[command(flatten)]
         target: Target,

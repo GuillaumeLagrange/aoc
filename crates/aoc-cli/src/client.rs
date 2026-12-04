@@ -68,7 +68,7 @@ pub fn input_path(year: u16, day: u8) -> PathBuf {
 }
 
 /// Downloads the input once, and with `puzzle` the description (always refreshed, so part 2
-/// shows up) and any new `exampleN.txt`. Existing example files are never overwritten.
+/// shows up).
 pub fn fetch(year: u16, day: u8, puzzle: bool) -> Result<()> {
     let dir = day_dir(year, day);
     fs::create_dir_all(&dir)?;
@@ -77,22 +77,9 @@ pub fn fetch(year: u16, day: u8, puzzle: bool) -> Result<()> {
 
     if puzzle {
         let html = get(&url, session.as_deref())?;
-        let (markdown, examples) = parse_puzzle(&html)?;
+        let markdown = parse_puzzle(&html)?;
         fs::write(dir.join("puzzle.md"), format!("<{url}>\n\n{markdown}\n"))?;
         println!("wrote {year}/src/day{day:02}/puzzle.md");
-        for (i, example) in examples.iter().enumerate() {
-            let path = dir.join(format!("example{}.txt", i + 1));
-            if path.exists() {
-                continue;
-            }
-            fs::write(&path, example)?;
-            let first = example.lines().next().unwrap_or_default();
-            println!(
-                "wrote {year}/src/day{day:02}/example{}.txt ({} lines): {first:.40}",
-                i + 1,
-                example.lines().count()
-            );
-        }
     }
 
     let input = dir.join("input.txt");
@@ -107,26 +94,17 @@ pub fn fetch(year: u16, day: u8, puzzle: bool) -> Result<()> {
     Ok(())
 }
 
-/// Puzzle articles as markdown, plus the content of every `<pre><code>` block.
-fn parse_puzzle(html: &str) -> Result<(String, Vec<String>)> {
+/// Puzzle articles as markdown.
+fn parse_puzzle(html: &str) -> Result<String> {
     let document = Html::parse_document(html);
     let articles = Selector::parse("article.day-desc").unwrap();
-    let code = Selector::parse("pre > code").unwrap();
 
-    let mut markdown = Vec::new();
-    let mut examples = Vec::new();
-    for article in document.select(&articles) {
-        markdown.push(htmd::convert(article.html()).context("converting puzzle to markdown")?);
-        for block in article.select(&code) {
-            let mut text: String = block.text().collect();
-            if !text.ends_with('\n') {
-                text.push('\n');
-            }
-            examples.push(text);
-        }
-    }
+    let markdown = document
+        .select(&articles)
+        .map(|article| htmd::convert(article.html()).context("converting puzzle to markdown"))
+        .collect::<Result<Vec<_>>>()?;
     if markdown.is_empty() {
         bail!("no puzzle description in page");
     }
-    Ok((markdown.join("\n\n"), examples))
+    Ok(markdown.join("\n\n"))
 }

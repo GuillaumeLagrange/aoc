@@ -5,11 +5,11 @@ year_flag := if year == "" { "" } else { "--year " + year }
 default:
     @just --list
 
-# Scaffold a day (and its year crate if missing), fetch puzzle, examples and input
+# Scaffold a day (and its year crate if missing), fetch puzzle and input
 new day="":
     cargo aoc new {{day}} {{year_flag}}
 
-# Refresh puzzle and examples (run again after part 1 to get part 2)
+# Refresh puzzle (run again after part 1 to get part 2)
 fetch day="":
     cargo aoc fetch {{day}} {{year_flag}}
 
