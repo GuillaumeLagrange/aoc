@@ -2,8 +2,10 @@
 
 pub mod day01;
 pub mod day02;
+pub mod day03;
 
 pub const DAYS: &[aoc::Day] = &[
     aoc::day!(1, day01),
     aoc::day!(2, day02),
+    aoc::day!(3, day03),
 ];
