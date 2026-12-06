@@ -1,7 +1,7 @@
 /target
 
 # Puzzle text, examples and inputs must not be shared: https://adventofcode.com/about
-/20*/src/day*/*.txt
+/20*/src/day*/input.txt
 /20*/src/day*/*.md
 
 .direnv
