@@ -9,6 +9,7 @@ publish = false
 
 [workspace.dependencies]
 aoc = { path = "crates/aoc" }
+helpers = { path = "crates/helpers" }
 
 anyhow = "1.0"
 arraydeque = "0.5"

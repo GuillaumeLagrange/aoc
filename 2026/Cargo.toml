@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 aoc.workspace = true
 itertools.workspace = true
+helpers.workspace = true
 
 [dev-dependencies]
 aoc = { workspace = true, features = ["bench"] }
