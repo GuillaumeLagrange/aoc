@@ -7,6 +7,7 @@ pub mod day04;
 pub mod day05;
 pub mod day06;
 pub mod day07;
+pub mod day08;
 
 pub const DAYS: &[aoc::Day] = &[
     aoc::day!(1, day01),
@@ -16,4 +17,5 @@ pub const DAYS: &[aoc::Day] = &[
     aoc::day!(5, day05),
     aoc::day!(6, day06),
     aoc::day!(7, day07),
+    aoc::day!(8, day08),
 ];
