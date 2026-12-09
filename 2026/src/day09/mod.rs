@@ -1,4 +1,4 @@
-use helpers::coord_2d::{BOTTOM, DIRS4, LEFT, PosExt, RIGHT, TOP, Vec2, Vec2Ext};
+use helpers::coord_2d::{BOTTOM, DIRS4, LEFT, PosExt, RIGHT, TOP, Vec2, Vec2Ext, print_grid};
 
 fn directions_to_symbol(directions: &[Vec2]) -> Option<u8> {
     match directions {
@@ -41,7 +41,9 @@ fn symbol_to_price(c: u8) -> usize {
     }
 }
 
-type Grid = [[u8; 140]; 140];
+const SIZE: usize = 6;
+type Grid = [[u8; SIZE]; SIZE];
+
 fn price(grid: &Grid) -> usize {
     grid.iter()
         .enumerate()
@@ -54,7 +56,7 @@ fn price(grid: &Grid) -> usize {
 }
 
 pub fn part1(input: &str) -> usize {
-    let mut grid: Grid = [[b'#'; 140]; 140];
+    let mut grid: Grid = [[b'#'; SIZE]; SIZE];
     let mut queue: Vec<(usize, usize)> = Vec::new();
 
     for (i, line) in input.lines().enumerate() {
@@ -104,6 +106,7 @@ pub fn part1(input: &str) -> usize {
         }
     }
 
+    print_grid(&grid);
     price(&grid)
 }
 

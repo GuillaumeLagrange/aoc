@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 pub type Mat = [[isize; 2]; 2];
 
 /// Grid index: `(row, col)`.
@@ -98,6 +100,15 @@ impl Vec2Ext for Vec2 {
 
     fn to_string(&self) -> String {
         format!("{},{}", self.0, self.1)
+    }
+}
+
+pub fn print_grid<R: AsRef<[u8]>>(grid: &[R]) {
+    for row in grid {
+        for c in row.as_ref() {
+            print!("{}", *c as char);
+        }
+        println!();
     }
 }
 
