@@ -1,4 +1,4 @@
-use helpers::coord_2d::{Coord, CoordExt};
+use helpers::coord_2d::{Vec2, Vec2Ext};
 use helpers::linear_systems::rref;
 use std::collections::HashMap;
 
@@ -56,7 +56,7 @@ fn parse_v1(input: &str) -> HashMap<String, Location> {
     locations
 }
 
-fn resolve(name: &str, locations: &mut HashMap<String, Location>) -> Coord {
+fn resolve(name: &str, locations: &mut HashMap<String, Location>) -> Vec2 {
     let location = locations.get(name).unwrap().clone();
 
     match location {

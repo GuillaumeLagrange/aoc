@@ -1,6 +1,6 @@
-use helpers::coord_2d::Coord;
-use helpers::coord_2d::CoordExt;
 use helpers::coord_2d::Mat;
+use helpers::coord_2d::Vec2;
+use helpers::coord_2d::Vec2Ext;
 use std::{
     cmp::max,
     collections::{HashMap, HashSet, VecDeque},
@@ -10,7 +10,7 @@ use std::{
 struct Node {
     id: u32,
     neighbours: Vec<u32>,
-    coordinates: Option<Coord>,
+    coordinates: Option<Vec2>,
 }
 
 type Graph = HashMap<u32, Node>;
