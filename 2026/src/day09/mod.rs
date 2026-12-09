@@ -1,4 +1,4 @@
-use helpers::coord_2d::{BOTTOM, DIRS4, LEFT, PosExt, RIGHT, TOP, Vec2, Vec2Ext, print_grid};
+use helpers::coord_2d::{BOTTOM, DIRS4, LEFT, PosExt, RIGHT, TOP, Vec2, Vec2Ext};
 
 fn directions_to_symbol(directions: &[Vec2]) -> Option<u8> {
     match directions {
@@ -41,7 +41,7 @@ fn symbol_to_price(c: u8) -> usize {
     }
 }
 
-const SIZE: usize = 6;
+const SIZE: usize = 140;
 type Grid = [[u8; SIZE]; SIZE];
 
 fn price(grid: &Grid) -> usize {
@@ -92,7 +92,7 @@ pub fn part1(input: &str) -> usize {
             .collect::<Vec<_>>();
 
         let new_symbol = match (connected_undamaged_neighbors.len(), damaged_neighbors.len()) {
-            (2, 0) => directions_to_symbol(&connected_undamaged_neighbors),
+            (2, _) => directions_to_symbol(&connected_undamaged_neighbors),
             (1, 1) => {
                 directions_to_symbol(&[connected_undamaged_neighbors[0], damaged_neighbors[0].1])
             }
@@ -106,7 +106,6 @@ pub fn part1(input: &str) -> usize {
         }
     }
 
-    print_grid(&grid);
     price(&grid)
 }
 
@@ -120,12 +119,13 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(&aoc::read!("example01.txt")), 50104);
-        // assert_eq!(part1(&aoc::read!("example02.txt")), 1853455);
+        assert_eq!(part1(&aoc::read!("example01.txt")), 290521);
+        assert_eq!(part1(&aoc::read!("example02.txt")), 1853455);
     }
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(&aoc::read!("example01.txt")), 0);
+        assert_eq!(part2(&aoc::read!("example01.txt")), 662985);
+        assert_eq!(part2(&aoc::read!("example02.txt")), 2663193);
     }
 }

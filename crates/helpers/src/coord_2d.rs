@@ -1,5 +1,3 @@
-use std::fmt::Display;
-
 pub type Mat = [[isize; 2]; 2];
 
 /// Grid index: `(row, col)`.
