@@ -5,7 +5,13 @@ pub type Pos = (usize, usize);
 /// Signed plane coordinate or direction.
 pub type Vec2 = (isize, isize);
 
-pub const DIRS4: [Vec2; 4] = [(-1, 0), (0, 1), (1, 0), (0, -1)];
+pub const TOP: Vec2 = (-1, 0);
+pub const RIGHT: Vec2 = (0, 1);
+pub const BOTTOM: Vec2 = (1, 0);
+pub const LEFT: Vec2 = (0, -1);
+
+/// Top, right, bottom, left assuming indexing of (line, column)
+pub const DIRS4: [Vec2; 4] = [TOP, RIGHT, BOTTOM, LEFT];
 pub const DIRS8: [Vec2; 8] = [
     (-1, -1),
     (-1, 0),
@@ -58,7 +64,9 @@ impl PosExt for Pos {
 pub trait Vec2Ext: Sized {
     fn add(&self, other: Self) -> Self;
     fn sub(&self, other: Self) -> Self;
-    fn scale(&self, scale: f64) -> Self;
+    fn scale(&self, scale: isize) -> Self;
+    /// Truncates toward zero.
+    fn scale_f64(&self, scale: f64) -> Self;
     fn apply(&self, mat: &Mat) -> Self;
     fn to_string(&self) -> String;
 }
@@ -72,7 +80,11 @@ impl Vec2Ext for Vec2 {
         (self.0 - other.0, self.1 - other.1)
     }
 
-    fn scale(&self, scale: f64) -> Self {
+    fn scale(&self, scale: isize) -> Self {
+        (self.0 * scale, self.1 * scale)
+    }
+
+    fn scale_f64(&self, scale: f64) -> Self {
         (
             (self.0 as f64 * scale) as isize,
             (self.1 as f64 * scale) as isize,
@@ -137,6 +149,7 @@ mod tests {
 
     #[test]
     fn scale_truncates() {
-        assert_eq!((3, -3).scale(0.5), (1, -1));
+        assert_eq!((3, -3).scale_f64(0.5), (1, -1));
+        assert_eq!((3, -3).scale(2), (6, -6));
     }
 }

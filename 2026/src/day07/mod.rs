@@ -65,7 +65,7 @@ fn resolve(name: &str, locations: &mut HashMap<String, Location>) -> Vec2 {
             let frst_coords = resolve(&frst, locations);
             let scnd_coords = resolve(&scnd, locations);
 
-            let vector = scnd_coords.sub(frst_coords).scale(factor);
+            let vector = scnd_coords.sub(frst_coords).scale_f64(factor);
             let coords = frst_coords.add(vector);
 
             locations.insert(
