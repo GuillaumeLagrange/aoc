@@ -106,10 +106,25 @@ pub fn part1(input: &str) -> usize {
         }
     }
 
+    helpers::coord_2d::print_grid(&grid);
     price(&grid)
 }
 
-pub fn part2(input: &str) -> u64 {
+/// General strategy
+/// -  Apply part 1 algorithm
+/// -  Make an arbitrary decision on an undecided tile, clone the state and continue to 1. until either
+/// - The decision tree is blocked because a loop has formed without all tiles being complete
+///   -> Backtrack up the decision tree and continue
+/// - The decision tree is blocked becuase a tile cannot have exactly two connections
+///   -> Backtrack up the decision tree and continue
+/// - The problem is solved when we close a loop and no undecided tile remain
+///
+/// Notes
+/// - Keep track of chain ends by storing an "other end" for the tile that is set only if the tile
+///   is the head of a chain, which is moved when connecting a tile -> makes checking for loops O(1)
+/// - This chain tracking is part of the state and should be cloned alongside the grid
+/// - When having to take a decision, always make it on a tile that is undecided next to a chain end
+pub fn part2(_input: &str) -> u64 {
     0
 }
 
